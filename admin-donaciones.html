@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Donaciones - Kueni Kueni</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/admin-donacion.css">
+    <link rel="stylesheet" href="styles/admin-dashboard.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="white"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Kueni Kueni</h2>
+                    <p class="role-badge">Administrador</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/>
+                    </svg>
+                    <span>Panel</span>
+                </a>
+                <a href="admin-eventos.html" class="nav-item ">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" fill="currentColor"/>
+                    </svg>
+                    <span>Eventos</span>
+                </a>
+                <a href="admin-donaciones.html" class="nav-item active">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z" fill="currentColor"/>
+                    </svg>
+                    <span>Donaciones</span>
+                </a>
+                <a href="admin-socios.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="currentColor"/>
+                    </svg>
+                    <span>Socios</span>
+                </a>
+                <a href="admin-estadisticas.html" class="nav-item">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z" fill="currentColor"/>
+                    </svg>
+                    <span>Estadísticas</span>
+                </a>
+            </nav>
+
+            <button class="logout-btn" id="btnCerrarSesion">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" fill="currentColor"/>
+                </svg>
+                <span>Cerrar Sesión</span>
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="donations-container">
+                <!-- Header de la página -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Gestión de Donaciones</h1>
+                        <p class="page-subtitle">Administra y da seguimiento a las donaciones recibidas</p>
+                    </div>
+                </div>
+
+                <!-- Tarjetas de estadísticas -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-label">Total Recaudado</span>
+                            <span class="stat-icon">$</span>
+                        </div>
+                        <div class="stat-value" id="totalRecaudado">$0</div>
+                        <div class="stat-description">MXN este mes</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-label">Donaciones Completadas</span>
+                        </div>
+                        <div class="stat-value" id="donacionesCompletadas">0</div>
+                        <div class="stat-description">Transacciones exitosas</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <span class="stat-label">Donaciones Pendientes</span>
+                        </div>
+                        <div class="stat-value" id="donacionesPendientes">0</div>
+                        <div class="stat-description">En proceso</div>
+                    </div>
+                </div>
+
+                <!-- Sección de historial -->
+                <div class="donations-history">
+                    <div class="history-header">
+                        <div>
+                            <h2 class="history-title">Historial de Donaciones</h2>
+                            <p class="history-subtitle">Lista completa de donaciones recibidas</p>
+                        </div>
+                    </div>
+
+                    <!-- ✅ SELECTOR DE MES Y BOTÓN EXPORTAR -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 16px;">
+                        <!-- Selector de Mes -->
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <label for="selectorMes" style="font-weight: 500; color: #374151; font-size: 14px;">
+                                📅 Mes:
+                            </label>
+                            <select 
+                                id="selectorMes"
+                                style="
+                                    padding: 10px 40px 10px 16px;
+                                    border: 1px solid #d1d5db;
+                                    border-radius: 6px;
+                                    background-color: white;
+                                    font-size: 14px;
+                                    color: #1f2937;
+                                    cursor: pointer;
+                                    outline: none;
+                                    transition: all 0.2s;
+                                    background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%277%27 viewBox=%270 0 12 7%27%3e%3cpath fill=%27%23374151%27 d=%27M1 1l5 5 5-5%27/%3e%3c/svg%3e');
+                                    background-repeat: no-repeat;
+                                    background-position: right 12px center;
+                                    background-size: 12px;
+                                    appearance: none;
+                                    -webkit-appearance: none;
+                                    -moz-appearance: none;
+                                    min-width: 200px;
+                                "
+                            >
+                                <!-- Opciones se generan automáticamente -->
+                            </select>
+                        </div>
+                        
+                        <!-- Botón Exportar -->
+                        <button class="btn-export" id="btnExportar">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 10V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4.66667 6.66667L8 10L11.3333 6.66667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 10V2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Exportar
+                        </button>
+                    </div>
+
+                    <!-- Barra de búsqueda -->
+                    <div class="search-bar">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="#71717a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M19 19L14.65 14.65" stroke="#71717a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <input type="text" id="inputBuscar" placeholder="Buscar por nombre o email..." class="search-input">
+                    </div>
+
+                    <!-- Tabla de donaciones -->
+                    <div class="table-wrapper">
+                        <table class="donations-table">
+                            <thead>
+                                <tr>
+                                    <th>Donante</th>
+                                    <th>Email</th>
+                                    <th>Monto</th>
+                                    <th>Fecha</th>
+                                    <th>Tipo</th>
+                                    <th>Estado</th>
+                                    <th>Descripción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaDonaciones">
+                                <!-- Los datos se cargan dinámicamente -->
+                                <tr>
+                                    <td colspan="7" style="text-align: center; padding: 40px; color: #9ca3af;">
+                                        Cargando donaciones...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="javascript/supabase-config.js"></script>
+    
+    <!-- JavaScript de donaciones -->
+    <script src="javascript/admin-donacion.js"></script>
+</body>
+</html>
